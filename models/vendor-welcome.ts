@@ -3,7 +3,7 @@ import mongoose, { Schema, model } from "mongoose";
 
 export interface type_of_vendor_welcome {
   _id: String;
-  agreed: Boolean;
+  accepted: Boolean;
   user_id: Schema.Types.ObjectId;
   created_at: Date;
   updated_at: Date;
@@ -11,7 +11,7 @@ export interface type_of_vendor_welcome {
 
 const vendor_welcome_schema = new Schema<type_of_vendor_welcome>(
   {
-    agreed: {
+    accepted: {
       type: Boolean,
       default: false,
       required: [true, "agreed value is Required"],
