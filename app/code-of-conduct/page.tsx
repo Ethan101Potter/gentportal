@@ -10,11 +10,12 @@ import { Model } from "survey-core";
 import { useCallback } from "react";
 import { survey_json } from "models/code-of-conduct-form";
 import React from "react";
-import DefaultLayout from "../../components/layouts/user-default-layout";
+import DefaultLayout from "../../components/user/layouts/user-default-layout";
 import {
   getCodeOfConductQnA,
   addCodeOfConductQnA,
 } from "../../actions/code-of-conduct-qna";
+import Loader from "components/common/loader";
 
 export default function CodeOfConduct() {
   const { status } = useSession();
@@ -112,9 +113,9 @@ export default function CodeOfConduct() {
       }
       return <Survey model={survey} />;
     } else if (status === "loading") {
-      return <span className="text-[#888] text-sm mt-7">Loading...</span>;
+      return <span className="text-[#888] text-sm mt-7"><Loader /></span>;
     } else {
-      return redirect("/login");
+      return redirect("/auth/login");
     }
   };
   return <DefaultLayout>{showSession()}</DefaultLayout>;
